@@ -1,0 +1,30 @@
+export const ROLES = { ADMIN: 'admin', OPERATOR: 'operator', CUSTOMER: 'customer' };
+
+export const REQUEST_STATUS = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SCHEDULED: 'SCHEDULED',
+  COLLECTED: 'COLLECTED',
+  AWAITING_PAYMENT: 'AWAITING_PAYMENT',
+  PAID: 'PAID',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const PAYMENT_STATUS = { UNPAID: 'UNPAID', PENDING: 'PENDING', PAID: 'PAID', FAILED: 'FAILED' };
+
+export const PROCESSING_STATUS = { PENDING: 'PENDING', PROCESSED: 'PROCESSED' };
+
+/** Statuses before waste collection has started: request can still be cancelled / reassigned / rejected */
+export const PRE_COLLECTION = [REQUEST_STATUS.REQUESTED, REQUEST_STATUS.APPROVED, REQUEST_STATUS.SCHEDULED];
+
+/** Statuses where actual weights exist */
+export const COLLECTED_STATES = [
+  REQUEST_STATUS.COLLECTED,
+  REQUEST_STATUS.AWAITING_PAYMENT,
+  REQUEST_STATUS.PAID,
+  REQUEST_STATUS.COMPLETED,
+];
+
+export const TIME_SLOTS = ['08:00 - 10:00', '10:00 - 12:00', '12:00 - 14:00', '14:00 - 16:00', '16:00 - 18:00'];

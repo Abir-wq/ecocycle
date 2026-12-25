@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: ecocycle --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "ecocycle";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f2f8f4;
+  --color-base-300: #e1ede6;
+  --color-base-content: #16302a;
+  --color-primary: #0f8a5f;
+  --color-primary-content: #ffffff;
+  --color-secondary: #1f6f8b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #f2a93b;
+  --color-accent-content: #2b1a00;
+  --color-neutral: #10261f;
+  --color-neutral-content: #e8f3ee;
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #f59e0b;
+  --color-warning-content: #2b1a00;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.6rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-base-100 text-base-content antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary;
+  }
+  .section-title {
+    @apply mt-3 text-3xl font-bold text-neutral md:text-4xl;
+  }
+  .section-lead {
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-base-content/70 md:text-lg;
+  }
+  .card-soft {
+    @apply rounded-2xl border border-base-300 bg-base-100 shadow-sm;
+  }
+  .dash-title {
+    @apply text-2xl font-bold text-neutral md:text-3xl;
+  }
+  .label-text-sm {
+    @apply mb-1 block text-sm font-medium text-base-content/80;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-error;
+  }
+}
+
+.bg-leaf-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgb(15 138 95 / 0.12) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.prose-chat p { margin: 0.25rem 0; }
+.prose-chat ul { list-style: disc; padding-left: 1.1rem; margin: 0.25rem 0; }
+.prose-chat ol { list-style: decimal; padding-left: 1.1rem; margin: 0.25rem 0; }
+.prose-chat strong { font-weight: 600; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
