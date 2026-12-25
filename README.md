@@ -11,17 +11,17 @@ A full-stack platform where **customers** request waste pickups, **admins** appr
 | AI | Google Gemini (`@google/genai`) through a dedicated Express endpoint |
 | Images | Cloudinary (validated: JPG/PNG/WEBP, ≤ 2 MB, magic-byte check) |
 
-## Live links (fill in after deploying)
+## Live links
 
-- Frontend: `https://…`
-- Backend: `https://…`
-- GitHub: `https://github.com/…`
+- Frontend: https://ecocycle-abirwq.vercel.app
+- Backend: https://ecocycle-abirwq-api.vercel.app
+- GitHub: https://github.com/Abir-wq/ecocycle
 
 ## Demo credentials (created by `npm run seed`)
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@ecocycle.com | value of `ADMIN_PASSWORD` in `server/.env` (default `change-me-Admin#2026`) |
+| Admin | admin@ecocycle.com | provided with the submission (set with `ADMIN_PASSWORD` when seeding) |
 | Operator | operator@ecocycle.com | `Operator#2026` |
 | Customer | customer@ecocycle.com | `Customer#2026` |
 
