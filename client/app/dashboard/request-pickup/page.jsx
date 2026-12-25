@@ -144,7 +144,7 @@ export default function RequestPickupPage() {
                         key={c._id}
                         onClick={() => toggle(c)}
                         aria-pressed={on}
-                        className={`relative flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${on ? 'border-primary bg-primary/5' : 'border-base-300 hover:border-primary/40'}`}
+                        className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition ${on ? 'border-primary bg-primary/5' : 'border-base-300 hover:border-primary/40'}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={c.image} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
@@ -152,7 +152,7 @@ export default function RequestPickupPage() {
                           <p className="font-semibold text-neutral">{c.name}</p>
                           <p className="text-sm text-primary">{money(c.pricePerKg)}/kg</p>
                         </div>
-                        <span className={`absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full border-2 text-xs ${on ? 'border-primary bg-primary text-white' : 'border-base-300'}`}>
+                        <span className={`ml-auto grid h-6 w-6 shrink-0 place-items-center self-start rounded-full border-2 text-xs ${on ? 'border-primary bg-primary text-white' : 'border-base-300'}`}>
                           {on && <FiCheck />}
                         </span>
                       </button>

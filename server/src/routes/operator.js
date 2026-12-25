@@ -142,8 +142,10 @@ router.patch('/requests/:id/items/:itemId/recycling', async (req, res) => {
   const item = doc.items.id(req.params.itemId);
   if (!item) throw notFound('Waste category not found in this request');
 
-  const sum = round2(body.recyclableWeight + body.nonRecyclableWeight);
-  if (Math.abs(sum - item.actualWeight) > 0.01)
+  const recyclable = round2(body.recyclableWeight);
+  const nonRecyclable = round2(body.nonRecyclableWeight);
+  const sum = round2(recyclable + nonRecyclable);
+  if (sum !== round2(item.actualWeight))
     throw badRequest(`Recyclable + non-recyclable (${sum} kg) must equal the collected weight (${item.actualWeight} kg)`);
 
   let center = null;
@@ -151,8 +153,8 @@ router.patch('/requests/:id/items/:itemId/recycling', async (req, res) => {
     center = await RecyclingCenter.findOne({ _id: body.recyclingCenter, isActive: true }).lean();
     if (!center) throw badRequest('Selected recycling center is not active');
   }
-  item.recyclableWeight = round2(body.recyclableWeight);
-  item.nonRecyclableWeight = round2(body.nonRecyclableWeight);
+  item.recyclableWeight = recyclable;
+  item.nonRecyclableWeight = nonRecyclable;
   item.recyclingCenter = center?._id || null;
   item.recyclingCenterName = center?.name || undefined;
   item.processingNotes = body.notes;

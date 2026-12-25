@@ -16,10 +16,11 @@ function ItemForm({ request, item, centers, onSaved }) {
   });
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const rec = Number(v.recyclableWeight) || 0;
-  const non = Number(v.nonRecyclableWeight) || 0;
-  const sum = Math.round((rec + non) * 100) / 100;
-  const matches = Math.abs(sum - item.actualWeight) <= 0.01;
+  const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+  const rec = round2(v.recyclableWeight);
+  const non = round2(v.nonRecyclableWeight);
+  const sum = round2(rec + non);
+  const matches = sum === round2(item.actualWeight);
 
   function setRecyclable(val) {
     // Convenience: auto-fill the remainder as non-recyclable
