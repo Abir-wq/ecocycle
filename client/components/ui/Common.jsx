@@ -33,7 +33,7 @@ export function StatCard({ label, value, icon: Icon, tone = 'primary', hint }) {
         </div>
       )}
       <div className="min-w-0">
-        <p className="truncate text-sm text-base-content/60">{label}</p>
+        <p className="text-sm leading-snug text-base-content/60">{label}</p>
         <p className="font-display text-2xl font-bold text-neutral">{value}</p>
         {hint && <p className="text-xs text-base-content/50">{hint}</p>}
       </div>
